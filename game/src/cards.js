@@ -1,0 +1,127 @@
+// cards.js — every card in Saltglass Descent, as data the engine interprets.
+// fx ops: dmg, dmgAll, dmgRandom, brineBurst, block, draw, energy, brine,
+// exposed, weak, might, heal, loseHp, power. Amounts grow when upgraded (+).
+export const CARDS = {
+  jab: { name: 'Harpoon Jab', cost: 1, type: 'Attack', rarity: 'starter', target: 'enemy', icon: 'harpoon',
+    text: 'Deal 6 damage.', upText: 'Deal 9 damage.', fx: [{ op: 'dmg', n: 6 }], upFx: [{ op: 'dmg', n: 9 }] },
+  brace: { name: 'Brine Brace', cost: 1, type: 'Skill', rarity: 'starter', target: 'self', icon: 'shield',
+    text: 'Gain 5 Block.', upText: 'Gain 8 Block.', fx: [{ op: 'block', n: 5 }], upFx: [{ op: 'block', n: 8 }] },
+  lantern: { name: 'Lantern Swing', cost: 1, type: 'Attack', rarity: 'starter', target: 'enemy', icon: 'lantern',
+    text: 'Deal 8 damage. Draw 1 card.', upText: 'Deal 11 damage. Draw 1 card.',
+    fx: [{ op: 'dmg', n: 8 }, { op: 'draw', n: 1 }], upFx: [{ op: 'dmg', n: 11 }, { op: 'draw', n: 1 }] },
+
+  harpoon: { name: 'Long Harpoon', cost: 1, type: 'Attack', rarity: 'common', target: 'enemy', icon: 'harpoon',
+    text: 'Deal 9 damage.', upText: 'Deal 13 damage.', fx: [{ op: 'dmg', n: 9 }], upFx: [{ op: 'dmg', n: 13 }] },
+  knots: { name: 'Double Knot', cost: 1, type: 'Attack', rarity: 'common', target: 'enemy', icon: 'rope',
+    text: 'Deal 4 damage twice.', upText: 'Deal 6 damage twice.',
+    fx: [{ op: 'dmg', n: 4, hits: 2 }], upFx: [{ op: 'dmg', n: 6, hits: 2 }] },
+  dart: { name: 'Brine Dart', cost: 1, type: 'Attack', rarity: 'common', target: 'enemy', icon: 'dart',
+    text: 'Deal 3 damage. Apply 3 Brine.', upText: 'Deal 5 damage. Apply 5 Brine.',
+    fx: [{ op: 'dmg', n: 3 }, { op: 'brine', n: 3 }], upFx: [{ op: 'dmg', n: 5 }, { op: 'brine', n: 5 }] },
+  saltwall: { name: 'Salt Wall', cost: 1, type: 'Skill', rarity: 'common', target: 'self', icon: 'wall',
+    text: 'Gain 8 Block.', upText: 'Gain 12 Block.', fx: [{ op: 'block', n: 8 }], upFx: [{ op: 'block', n: 12 }] },
+  current: { name: 'Quick Current', cost: 1, type: 'Skill', rarity: 'common', target: 'self', icon: 'wave',
+    text: 'Draw 2 cards.', upText: 'Draw 3 cards.', fx: [{ op: 'draw', n: 2 }], upFx: [{ op: 'draw', n: 3 }] },
+  snare: { name: 'Net Snare', cost: 1, type: 'Skill', rarity: 'common', target: 'enemy', icon: 'net',
+    text: 'Apply 2 Weak and 1 Exposed.', upText: 'Apply 3 Weak and 2 Exposed.',
+    fx: [{ op: 'weak', n: 2 }, { op: 'exposed', n: 1 }], upFx: [{ op: 'weak', n: 3 }, { op: 'exposed', n: 2 }] },
+  kelp: { name: 'Mend Kelp', cost: 1, type: 'Skill', rarity: 'common', target: 'self', icon: 'kelp', exhaust: true,
+    text: 'Heal 5 HP. Exhaust.', upText: 'Heal 9 HP. Exhaust.', fx: [{ op: 'heal', n: 5 }], upFx: [{ op: 'heal', n: 9 }] },
+  anchor: { name: 'Anchor Drop', cost: 2, type: 'Attack', rarity: 'common', target: 'enemy', icon: 'anchor',
+    text: 'Deal 15 damage.', upText: 'Deal 21 damage.', fx: [{ op: 'dmg', n: 15 }], upFx: [{ op: 'dmg', n: 21 }] },
+  ripple: { name: 'Ripple Guard', cost: 1, type: 'Skill', rarity: 'common', target: 'self', icon: 'ripple',
+    text: 'Gain 4 Block. Draw 1 card.', upText: 'Gain 7 Block. Draw 1 card.',
+    fx: [{ op: 'block', n: 4 }, { op: 'draw', n: 1 }], upFx: [{ op: 'block', n: 7 }, { op: 'draw', n: 1 }] },
+  eellash: { name: 'Eel Lash', cost: 1, type: 'Attack', rarity: 'common', target: 'enemy', icon: 'eel',
+    text: 'Deal 5 damage. If the target has Brine, gain 1 Energy.',
+    upText: 'Deal 8 damage. If the target has Brine, gain 1 Energy.',
+    fx: [{ op: 'dmg', n: 5 }, { op: 'energyIfBrine', n: 1 }], upFx: [{ op: 'dmg', n: 8 }, { op: 'energyIfBrine', n: 1 }] },
+
+  belltoll: { name: 'Bell Toll', cost: 2, type: 'Attack', rarity: 'uncommon', target: 'all', icon: 'bell',
+    text: 'Deal 8 damage to ALL enemies.', upText: 'Deal 12 damage to ALL enemies.',
+    fx: [{ op: 'dmgAll', n: 8 }], upFx: [{ op: 'dmgAll', n: 12 }] },
+  shards: { name: 'Glass Shards', cost: 1, type: 'Attack', rarity: 'uncommon', target: 'enemy', icon: 'glass',
+    text: 'Deal 3 damage 3 times.', upText: 'Deal 4 damage 3 times.',
+    fx: [{ op: 'dmg', n: 3, hits: 3 }], upFx: [{ op: 'dmg', n: 4, hits: 3 }] },
+  breath: { name: 'Deep Breath', cost: 0, type: 'Skill', rarity: 'uncommon', target: 'self', icon: 'bubble', exhaust: true,
+    text: 'Gain 2 Energy. Exhaust.', upText: 'Gain 3 Energy. Exhaust.',
+    fx: [{ op: 'energy', n: 2 }], upFx: [{ op: 'energy', n: 3 }] },
+  riptide: { name: 'Riptide', cost: 1, type: 'Attack', rarity: 'uncommon', target: 'enemy', icon: 'wave',
+    text: 'Deal 10 damage. Apply 1 Weak.', upText: 'Deal 14 damage. Apply 2 Weak.',
+    fx: [{ op: 'dmg', n: 10 }, { op: 'weak', n: 1 }], upFx: [{ op: 'dmg', n: 14 }, { op: 'weak', n: 2 }] },
+  coral: { name: 'Coral Armour', cost: 1, type: 'Power', rarity: 'uncommon', target: 'self', icon: 'coral',
+    text: 'At the start of your turn, gain 3 Block.', upText: 'At the start of your turn, gain 5 Block.',
+    fx: [{ op: 'power', id: 'coral', n: 3 }], upFx: [{ op: 'power', id: 'coral', n: 5 }] },
+  thornkelp: { name: 'Thorn Kelp', cost: 1, type: 'Power', rarity: 'uncommon', target: 'self', icon: 'thorn',
+    text: 'Whenever you are attacked, deal 3 damage back.', upText: 'Whenever you are attacked, deal 5 damage back.',
+    fx: [{ op: 'power', id: 'thorns', n: 3 }], upFx: [{ op: 'power', id: 'thorns', n: 5 }] },
+  pressure: { name: 'Crushing Pressure', cost: 1, type: 'Skill', rarity: 'uncommon', target: 'all', icon: 'pressure',
+    text: 'Apply 2 Exposed to ALL enemies.', upText: 'Apply 3 Exposed to ALL enemies.',
+    fx: [{ op: 'exposedAll', n: 2 }], upFx: [{ op: 'exposedAll', n: 3 }] },
+  salvage: { name: 'Salvage', cost: 2, type: 'Skill', rarity: 'uncommon', target: 'self', icon: 'crate',
+    text: 'Draw 3 cards. Gain 5 Block.', upText: 'Draw 4 cards. Gain 8 Block.',
+    fx: [{ op: 'draw', n: 3 }, { op: 'block', n: 5 }], upFx: [{ op: 'draw', n: 4 }, { op: 'block', n: 8 }] },
+  bloodtide: { name: 'Blood Tide', cost: 0, type: 'Skill', rarity: 'uncommon', target: 'self', icon: 'drop',
+    text: 'Lose 3 HP. Gain 2 Energy. Draw 2 cards.', upText: 'Lose 3 HP. Gain 2 Energy. Draw 3 cards.',
+    fx: [{ op: 'loseHp', n: 3 }, { op: 'energy', n: 2 }, { op: 'draw', n: 2 }],
+    upFx: [{ op: 'loseHp', n: 3 }, { op: 'energy', n: 2 }, { op: 'draw', n: 3 }] },
+  rain: { name: 'Harpoon Rain', cost: 2, type: 'Attack', rarity: 'uncommon', target: 'all', icon: 'rain',
+    text: 'Deal 5 damage and apply 2 Brine to ALL enemies.',
+    upText: 'Deal 8 damage and apply 3 Brine to ALL enemies.',
+    fx: [{ op: 'dmgAll', n: 5 }, { op: 'brineAll', n: 2 }], upFx: [{ op: 'dmgAll', n: 8 }, { op: 'brineAll', n: 3 }] },
+
+  bite: { name: 'Leviathan Bite', cost: 2, type: 'Attack', rarity: 'rare', target: 'enemy', icon: 'jaw',
+    text: 'Deal 24 damage.', upText: 'Deal 32 damage.', fx: [{ op: 'dmg', n: 24 }], upFx: [{ op: 'dmg', n: 32 }] },
+  stillwater: { name: 'Stillwater Heart', cost: 2, type: 'Power', rarity: 'rare', target: 'self', icon: 'heart',
+    text: 'Block no longer expires. Draw 1 extra card each turn.',
+    upText: 'Block no longer expires. Draw 1 extra card each turn. Gain 8 Block.',
+    fx: [{ op: 'power', id: 'stillwater', n: 1 }], upFx: [{ op: 'power', id: 'stillwater', n: 1 }, { op: 'block', n: 8 }] },
+  burst: { name: 'Drown the Bell', cost: 1, type: 'Attack', rarity: 'rare', target: 'enemy', icon: 'bell',
+    text: 'Deal damage equal to 3× the target\'s Brine.', upText: 'Deal damage equal to 4× the target\'s Brine.',
+    fx: [{ op: 'brineBurst', n: 3 }], upFx: [{ op: 'brineBurst', n: 4 }] },
+  secondwind: { name: 'Second Wind', cost: 2, type: 'Skill', rarity: 'rare', target: 'self', icon: 'wind', exhaust: true,
+    text: 'Heal 10 HP. Draw 2 cards. Exhaust.', upText: 'Heal 16 HP. Draw 3 cards. Exhaust.',
+    fx: [{ op: 'heal', n: 10 }, { op: 'draw', n: 2 }], upFx: [{ op: 'heal', n: 16 }, { op: 'draw', n: 3 }] },
+  maelstrom: { name: 'Maelstrom', cost: 3, type: 'Attack', rarity: 'rare', target: 'all', icon: 'spiral',
+    text: 'Deal 13 damage and apply 3 Brine to ALL enemies.',
+    upText: 'Deal 18 damage and apply 4 Brine to ALL enemies.',
+    fx: [{ op: 'dmgAll', n: 13 }, { op: 'brineAll', n: 3 }], upFx: [{ op: 'dmgAll', n: 18 }, { op: 'brineAll', n: 4 }] },
+  orders: { name: "Captain's Orders", cost: 2, type: 'Skill', rarity: 'rare', target: 'self', icon: 'flag',
+    text: 'Gain 2 Might. Gain 8 Block.', upText: 'Gain 3 Might. Gain 12 Block.',
+    fx: [{ op: 'might', n: 2 }, { op: 'block', n: 8 }], upFx: [{ op: 'might', n: 3 }, { op: 'block', n: 12 }] },
+  glassheart: { name: 'Glass Heart', cost: 1, type: 'Power', rarity: 'rare', target: 'self', icon: 'gem',
+    text: 'At the start of your turn, heal 3 HP.', upText: 'At the start of your turn, heal 5 HP.',
+    fx: [{ op: 'power', id: 'regen', n: 3 }], upFx: [{ op: 'power', id: 'regen', n: 5 }] },
+  finaltoll: { name: 'The Final Toll', cost: 3, type: 'Attack', rarity: 'rare', target: 'enemy', icon: 'bell', exhaust: true,
+    text: 'Deal 32 damage. Exhaust.', upText: 'Deal 44 damage. Exhaust.',
+    fx: [{ op: 'dmg', n: 32 }], upFx: [{ op: 'dmg', n: 44 }] },
+};
+
+export const STARTER_DECK = ['jab', 'jab', 'jab', 'jab', 'brace', 'brace', 'brace', 'brace', 'lantern', 'snare'];
+export const DRAFT_POOL = Object.keys(CARDS).filter((id) => CARDS[id].rarity !== 'starter');
+
+export function cardDef(inst) {
+  const base = CARDS[inst.id];
+  return inst.up
+    ? { ...base, name: base.name + '+', text: base.upText, fx: base.upFx }
+    : base;
+}
+export function makeCard(id, up = false) { return { id, up, uid: Math.random().toString(36).slice(2, 9) }; }
+
+export const RELICS = {
+  compass: { name: 'Salt Compass', icon: 'compass', text: 'Start each combat with 1 extra Energy on turn 1.' },
+  lanternOil: { name: 'Lantern Oil', icon: 'lantern', text: 'Draw 1 extra card on turn 1 of each combat.' },
+  barnacle: { name: 'Barnacle Charm', icon: 'shell', text: 'Start each combat with 6 Block.' },
+  tideCoin: { name: 'Tide Coin', icon: 'coin', text: 'Gain 25% more gold from battles.' },
+  eelSkin: { name: 'Eel Skin', icon: 'eel', text: 'Heal 2 HP after every battle.' },
+  glassEye: { name: 'Glass Eye', icon: 'eye', text: 'Enemies start combat with 1 Exposed.' },
+  anchorCharm: { name: 'Anchor Charm', icon: 'anchor', text: 'Your first Attack each combat deals 6 extra damage.' },
+  bellClapper: { name: 'Bell Clapper', icon: 'bell', text: 'Powers cost 1 less Energy (minimum 0).' },
+};
+
+export const POTIONS = {
+  surge: { name: 'Surge Draught', icon: 'flask', text: 'Gain 2 Energy.' },
+  ward: { name: 'Ward Tonic', icon: 'flask', text: 'Gain 12 Block.' },
+  venom: { name: 'Brine Venom', icon: 'flask', text: 'Apply 6 Brine to a random enemy.' },
+  mend: { name: 'Mend Salve', icon: 'flask', text: 'Heal 12 HP.' },
+};
